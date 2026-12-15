@@ -8,12 +8,14 @@ An end-to-end Marketing Mix Modeling (MMM) and Budget Optimization system built 
 2. **Domain Transforms (`src/transforms.py`)**: Pure NumPy implementations of geometric adstock, Hill saturation, linear trend, and 52-week Fourier seasonality (`tests/test_transforms.py`).
 3. **Ridge Modeling & Tuning (`src/model.py`)**: Chronological train/test split (166 train/val weeks, 42 holdout weeks), unregularized OLS baseline, non-negative constrained Ridge regression ($\beta_c \ge 0$), and `TimeSeriesSplit` hyperparameter tuning balancing out-of-sample NRMSE and DECOMP.RSSD (`tests/test_model.py`).
 4. **Attribution & Optimizer (`src/optimizer.py`)**: Revenue waterfall decomposition, 500-iteration moving-block bootstrap 95% ROAS confidence intervals, Hill response curves, and `SLSQP` constrained budget allocator (`tests/test_optimizer.py`).
-5. **Interactive Dashboard (`app/dashboard.py`)**: Streamlit + Plotly web interface featuring the revenue waterfall chart, ROAS confidence intervals, saturation curves with historical mean markers, and a live "Current vs. Optimal" budget reallocation simulator.
+5. **Interactive Dashboard (`app/dashboard.py`, `.streamlit/config.toml`)**: Clean, borderless single-page Streamlit + Plotly **Marketing Budget Planner** built in plain language (Deep Navy, Electric Cyan, Warm Coral, Cool Gray on `#F8FAFC`). Displays three hero KPI cards (**Total Ad Spend**, **Total Sales Driven**, **Extra Sales with Smart Split**), two side-by-side visuals (**Where Your Sales Came From** with return per $1 spent and **Room to Grow** curves with live spend dots), and an interactive **Smart Budget Split** simulator with Current vs. Recommended bars and a one-click **Apply Smart Split** button.
 
 ## Repository Structure
 
 ```text
 Marketing-Mix-Modeling-and-Budget-Optimizer/
+├── .streamlit/
+│   └── config.toml
 ├── data/
 │   └── dt_simulated_weekly.csv
 ├── notebooks/
